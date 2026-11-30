@@ -28,17 +28,21 @@ const canonicalURL = new URL(
 
 const isHomePage = Astro.url.pathname === "/";
 
+// Derived from `site` in astro.config.mjs so it always matches the canonical
+// URL. Google uses this on the home page to pick the site name in results.
+const homeURL = new URL("/", Astro.site ?? Astro.url.origin).toString();
+
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://widavison.github.io/#website",
+  "@id": `${homeURL}#website`,
   name: site.name,
   alternateName: ["Willem Davison Research", "widavison"],
-  url: "https://widavison.github.io/",
+  url: homeURL,
   publisher: {
     "@type": "Person",
     name: site.name,
-    url: "https://widavison.github.io/",
+    url: homeURL,
   },
 };
 ---

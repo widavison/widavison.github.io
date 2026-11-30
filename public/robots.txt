@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://widavison.github.io/sitemap.xml
+Sitemap: https://willemdavison.me/sitemap.xml
