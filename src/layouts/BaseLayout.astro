@@ -28,6 +28,9 @@ const canonicalURL = new URL(
 
 const isHomePage = Astro.url.pathname === "/";
 
+// Only track the deployed site, so local `astro dev` visits aren't counted.
+const analyticsId = import.meta.env.PROD ? site.analyticsId : "";
+
 // Derived from `site` in astro.config.mjs so it always matches the canonical
 // URL. Google uses this on the home page to pick the site name in results.
 const homeURL = new URL("/", Astro.site ?? Astro.url.origin).toString();
@@ -55,6 +58,22 @@ const websiteSchema = {
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+
+    {analyticsId && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}
+        ></script>
+        <script is:inline define:vars={{ analyticsId }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("config", analyticsId);
+        </script>
+      </>
+    )}
 
     <meta name="google-site-verification" content="0xk7_0uS7VoDzf70qD-i0ccOzO_pitOWMmHW_89pbqg" />
 
