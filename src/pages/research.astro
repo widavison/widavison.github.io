@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 import researchRobot from "../assets/images/research-robot.jpg";
 import matterOfTimeImg from "../assets/images/its_a_matter_of_time.png";
 import antVlaImg from "../assets/images/antvla.png";
+import posterSessionImg from "../assets/images/antvla_poster_session.jpg";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -112,7 +114,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             </div>
           </div>
 
-          <div class="work-image">
+          <div
+            class="work-image"
+            style={`--media-aspect: ${matterOfTimeImg.width} / ${matterOfTimeImg.height}`}
+          >
             <Image
               src={matterOfTimeImg}
               alt="Point tracking visualisations"
@@ -134,14 +139,110 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             </p>
           </div>
 
-          <div class="work-image">
+          <div
+            class="work-image"
+            style={`--media-aspect: ${antVlaImg.width} / ${antVlaImg.height}`}
+          >
             <Image
               src={antVlaImg}
-              alt="Visualization of AntVLA"
+              alt="Diagram of a robot arm whose original action targets a moving cube's outdated position, adapted by AntVLA to reach its current position"
             />
           </div>
         </article>
       </div>
     </section>
+
+    <section class="section" id="talks">
+      <p class="section-label">03 / talks &amp; outreach</p>
+
+      <article class="work-card talk-card">
+        <div class="talk-card-content">
+          <p class="status">13.11.2026 · presentation + poster session</p>
+
+          <h2>AntVLA at EdinburghAI's PhD GameShow</h2>
+
+          <p class="talk-summary">
+            I presented AntVLA, my work on anticipatory robot control for
+            dynamic tasks, in a talk and poster session at{" "}
+            <a
+              href="https://www.edinburghai.org/"
+              class="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >EdinburghAI</a>'s PhD GameShow.
+          </p>
+
+          <div class="work-links">
+            <a
+              href="https://www.youtube.com/watch?v=TRmAXFJKlko"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              watch on YouTube ↗
+            </a>
+          </div>
+        </div>
+
+        <figure class="talk-photo">
+          <Image
+            src={posterSessionImg}
+            alt="Willem Davison explaining his AntVLA poster to a visitor"
+            width={1200}
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 760px) 100vw, 462px"
+          />
+        </figure>
+
+        <div class="talk-video">
+          <YouTubeEmbed
+            id="TRmAXFJKlko"
+            title="AntVLA talk at EdinburghAI's PhD GameShow"
+          />
+        </div>
+      </article>
+    </section>
   </div>
 </BaseLayout>
+
+<style>
+  .talk-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(286px, 35vw, 462px);
+    gap: 24px;
+  }
+
+  .talk-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .talk-summary {
+    max-width: 640px;
+    margin-bottom: 20px;
+    color: var(--muted);
+  }
+
+  .talk-photo {
+    margin: 0;
+  }
+
+  .talk-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--border);
+  }
+
+  .talk-video {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 760px) {
+    .talk-card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

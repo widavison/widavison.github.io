@@ -1,0 +1,54 @@
+---
+/**
+ * Click-to-load YouTube embed. Shows only the video thumbnail until the
+ * visitor presses play, so YouTube's player (and its cookies) are not loaded
+ * on page view. Without JavaScript the link simply opens the video on YouTube.
+ */
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+const watchURL = `https://www.youtube.com/watch?v=${id}`;
+---
+
+<a
+  class="youtube-embed"
+  href={watchURL}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-youtube-id={id}
+  data-youtube-title={title}
+  aria-label={`Play video: ${title}`}
+>
+  <img
+    src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+    alt=""
+    width="1280"
+    height="720"
+    loading="lazy"
+    decoding="async"
+    onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'`}
+  />
+  <span class="youtube-play" aria-hidden="true"></span>
+</a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>("a.youtube-embed").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtubeId}?autoplay=1&rel=0`;
+      iframe.title = link.dataset.youtubeTitle ?? "YouTube video";
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.className = "youtube-embed";
+
+      link.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+</script>

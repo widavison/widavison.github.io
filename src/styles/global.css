@@ -498,6 +498,66 @@ h1 {
   color: var(--blue);
 }
 
+.youtube-embed {
+  position: relative;
+
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+a.youtube-embed img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: opacity 160ms ease;
+}
+
+a.youtube-embed:hover img,
+a.youtube-embed:focus-visible img {
+  opacity: 0.85;
+}
+
+.youtube-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+
+  width: 72px;
+  height: 50px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 12px;
+  background: rgba(24, 24, 24, 0.82);
+
+  transition: background 160ms ease;
+}
+
+.youtube-play::after {
+  content: "";
+
+  position: absolute;
+  inset: 50% auto auto 54%;
+
+  transform: translate(-50%, -50%);
+
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #fff;
+}
+
+a.youtube-embed:hover .youtube-play,
+a.youtube-embed:focus-visible .youtube-play {
+  background: #ff0033;
+}
+
 .site-footer {
   margin-top: 64px;
 
@@ -681,7 +741,7 @@ h1 {
     width: 100%;
     max-width: none;
     height: auto;
-    aspect-ratio: 1454 / 495;
+    aspect-ratio: var(--media-aspect, 1454 / 495);
   }
 
   .update {
